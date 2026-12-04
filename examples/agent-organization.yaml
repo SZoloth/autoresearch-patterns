@@ -1,0 +1,26 @@
+name: agent-organization
+description: Compare team structures by maximizing solve rate on a fixed problem set
+
+metric:
+  name: solve_rate
+  unit: percent
+  direction: higher
+
+eval: |
+  # Supply an evaluator that prints METRIC solve_rate=<number>.
+  python3 eval_agents.py agent_organization.json problems.jsonl
+
+mutable:
+  - agent_organization.json
+
+immutable:
+  - eval_agents.py
+  - problems.jsonl
+
+constraints:
+  - Start with a peer team that pools solutions and compare it with a coordinator-led team that delegates and selects the final answer.
+  - Change only the team structure in agent_organization.json.
+  - Keep the model, team size, total token budget, problem set, and grading rules fixed.
+  - Report solve rate as 100 * solved / total, counting every problem in the fixed problem set, including unanswered problems.
+
+timeout: 300

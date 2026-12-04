@@ -330,6 +330,7 @@ autoresearch examples
 | `build-speed` | build_seconds | lower | Speed up production build |
 | `accessibility` | violations | lower | Fix axe-core a11y violations |
 | `prompt-engineering` | eval_score | higher | Optimize LLM prompts against an eval |
+| `agent-organization` | solve_rate | higher | Compare peer and coordinator-led agent teams |
 | `composite` | composite_score | higher | Balance multiple competing metrics (e.g. speed + size) |
 
 ## CLI reference
