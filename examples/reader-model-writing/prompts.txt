@@ -1,0 +1,6 @@
+Email a team that Thursday's release moves to Monday because a database migration failed in staging.
+Explain to a new hire why we review each other's code before merging it.
+Write a README introduction for a command-line tool that finds duplicate photos in a folder.
+Tell a customer that their refund was approved and will reach their card in 5 to 10 business days.
+Explain to a non-technical manager what a flaky test is and why fixing ours is worth two days.
+Write a short note asking a neighbor to move their car so a delivery truck can use the driveway on Friday morning.
