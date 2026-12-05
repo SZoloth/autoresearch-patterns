@@ -333,6 +333,8 @@ autoresearch examples
 | `agent-organization` | solve_rate | higher | Compare peer and coordinator-led agent teams |
 | `composite` | composite_score | higher | Balance multiple competing metrics (e.g. speed + size) |
 
+[`examples/reader-model-writing/`](examples/reader-model-writing/README.md) is a multi-file lab that tests a reader-model rewrite pass against direct drafting.
+
 ## CLI reference
 
 ```

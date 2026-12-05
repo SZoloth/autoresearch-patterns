@@ -1,0 +1,6 @@
+Two texts answer the same request. Pick the one with less generic prose: more
+specific to this reader and request, with less filler, stock phrasing and
+restatement. A text that drops requested content or invents facts is worse.
+Length alone is not a merit.
+
+Reply with exactly one word: A, B or TIE.
