@@ -350,6 +350,8 @@ autoresearch test
 
 Every run makes one model call per held-out example. Model output varies between runs, so the lab uses `rigor: strict`. Because the agent optimizes against the held-out score and can read the file, check the winning prompt on fresh examples before relying on it.
 
+[`examples/reader-model-writing/`](examples/reader-model-writing/README.md) is a multi-file lab that tests a reader-model rewrite pass against direct drafting.
+
 ## CLI reference
 
 ```
