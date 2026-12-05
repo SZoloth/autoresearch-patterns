@@ -1,0 +1,29 @@
+name: optimize-instructions
+description: Tune a prompt and model choice against a fixed held-out set
+
+metric:
+  name: accuracy
+  unit: percent
+  direction: higher
+
+eval: |
+  # evaluate.py scores heldout.jsonl and prints METRIC accuracy=<percent>
+  python3 evaluate.py 2>&1
+
+mutable:
+  - prompt.txt
+  - model.txt
+
+immutable:
+  - evaluate.py
+  - heldout.jsonl
+
+constraints:
+  - Never copy or paraphrase held-out examples into prompt.txt
+  - Prompt must remain under 4000 tokens
+  - model.txt holds exactly one model name
+  - Change the prompt or the model in one experiment, never both
+  - After a model swap, tune the prompt again before judging the new model's ceiling
+
+timeout: 600
+rigor: strict
