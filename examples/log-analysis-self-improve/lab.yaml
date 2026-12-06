@@ -1,0 +1,30 @@
+name: log-analysis-self-improve
+description: Replay the past 24h of program logs, find broken behavior and user friction, and fix the highest-impact issues first
+
+metric:
+  name: friction_events
+  unit: events
+  direction: lower
+
+# analyze_logs.py replays logs/ for the last 24h and prints one METRIC line,
+# the count of error, retry, timeout and abandoned-flow events. Fixing the
+# root cause of a frequent failure in src/ lowers the count on the next replay.
+eval: |
+  python3 analyze_logs.py --since 24h --replay logs/ 2>&1
+
+mutable:
+  - src/
+  - ISSUES.md
+
+immutable:
+  - analyze_logs.py
+  - logs/
+
+constraints:
+  - Rank every issue in ISSUES.md by estimated impact (events affected times severity) before fixing any
+  - Fix the highest-impact issue first, one root cause per experiment
+  - No changing analyze_logs.py or deleting log files
+  - No suppressing or reclassifying log events to lower the count
+  - Keep existing logging in place so tomorrow's replay stays comparable
+
+timeout: 120
