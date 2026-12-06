@@ -8,6 +8,7 @@ future sessions.
 Stdlib only — no pip dependencies.
 """
 
+import json
 import re
 import sys
 from datetime import datetime
@@ -173,6 +174,52 @@ def format_skills(session_name, summary, theory):
 
     lines.append("")
     return "\n".join(lines)
+
+
+def register_memory(path, note, tags=None):
+    """Append one learning to a JSONL memory file and return the entry.
+
+    The file is append-only: one JSON object per line, never rewritten.
+    """
+    note = " ".join(str(note).split())
+    if not note:
+        raise ValueError("note must not be empty")
+    entry = {
+        "ts": datetime.now().isoformat(timespec="seconds"),
+        "note": note,
+        "tags": [str(t) for t in (tags or [])],
+    }
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry) + "\n")
+    return entry
+
+
+def search_memory(path, query, limit=5):
+    """Return up to `limit` memories matching any keyword in `query`.
+
+    Case-insensitive match on note text and tags. Ranked by number of
+    distinct keywords matched, then most recent first.
+    """
+    p = Path(path)
+    keywords = set(re.findall(r"\w+", query.lower()))
+    if not p.exists() or not keywords:
+        return []
+    scored = []
+    for idx, line in enumerate(p.read_text(encoding="utf-8").splitlines()):
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue  # skip corrupt lines; the log stays inspectable
+        haystack = set(re.findall(r"\w+", entry["note"].lower()))
+        for tag in entry.get("tags", []):
+            haystack.update(re.findall(r"\w+", tag.lower()))
+        hits = len(keywords & haystack)
+        if hits:
+            scored.append((hits, idx, entry))
+    scored.sort(key=lambda s: (s[0], s[1]), reverse=True)
+    return [entry for _, _, entry in scored[:limit]]
 
 
 def main():
