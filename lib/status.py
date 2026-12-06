@@ -33,6 +33,32 @@ def read_results(path):
     return rows
 
 
+def summarize_log(path, max_bytes=2000):
+    """Return a bounded summary and tail of a long log; full text stays on disk.
+
+    The result is at most max_bytes UTF-8 bytes: a one-line header with the
+    total size, line count and file path, followed by the tail of the log.
+    Short logs are returned unchanged.
+    """
+    data = Path(path).read_bytes()
+    if len(data) <= max_bytes:
+        return data.decode("utf-8", errors="replace")
+
+    lines = data.count(b"\n") + (0 if data.endswith(b"\n") else 1)
+    header_line = f"[truncated: {len(data)} bytes, {lines} lines; full log: {path}]\n"
+    header_bytes = header_line.encode("utf-8")
+    budget = max_bytes - len(header_bytes)
+    if budget <= 0:
+        return header_bytes[:max_bytes].decode("utf-8", errors="ignore")
+
+    tail = data[-budget:]
+    # Drop a partial first line so the tail starts on a line boundary.
+    newline = tail.find(b"\n")
+    if newline != -1 and newline + 1 < len(tail):
+        tail = tail[newline + 1:]
+    return header_line + tail.decode("utf-8", errors="ignore")
+
+
 def extract_best_and_baseline(results, metric_name, direction):
     """Extract best value and baseline from results list.
 
@@ -90,6 +116,10 @@ def show_tree_status(config):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print("usage: status.py [lab.yaml]\n\n" + __doc__)
+        return
+
     config_path = sys.argv[1] if len(sys.argv) > 1 else "lab.yaml"
 
     if not Path(config_path).exists():
