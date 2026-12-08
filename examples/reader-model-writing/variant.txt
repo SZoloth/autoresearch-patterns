@@ -1,0 +1,13 @@
+Revise the draft below using a model of its reader.
+
+1. Linguistic tree. Break the draft into paragraphs, sentences and clauses as an
+   indented tree. Label what each node does for the reader.
+2. Defeasible reader assumptions. For each node, state what the reader probably
+   knows, expects or wonders at that point, as "Normally X, unless Y". Mark any
+   assumption that the request or earlier text defeats.
+3. Revise. Cut nodes that tell the reader what they already assume. Fix places
+   where the text relies on a defeated assumption or leaves a likely question
+   unanswered. Do not add facts that the request does not support.
+
+Show the tree and the assumptions. Then write a line containing only FINAL,
+followed by the revised text and nothing else.
