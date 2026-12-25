@@ -56,6 +56,16 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("METRIC accuracy=25.00", result.stdout)
 
+    def test_scores_capitalized_expected_labels(self):
+        (self.dir / "heldout.jsonl").write_text(
+            '{"input": "I was charged twice.", "label": "Billing"}\n'
+            '{"input": "App crashes on launch.", "label": "Bug"}\n'
+        )
+        result = self.evaluate(ALWAYS_BILLING)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Billing: 1/1", result.stdout)
+        self.assertIn("METRIC accuracy=50.00", result.stdout)
+
     def test_model_name_is_passed_to_command(self):
         (self.dir / "model.txt").write_text("swapped-model\n")
         script = "import sys; print('billing' if sys.argv[1] == 'swapped-model' else 'x')"

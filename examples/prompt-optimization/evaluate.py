@@ -20,6 +20,10 @@ def normalize(text):
     return " ".join(text.lower().split())
 
 
+def clean_label(text):
+    return text.strip().strip(".`'\"*").lower()
+
+
 def load_examples(path):
     lines = path.read_text().splitlines()
     return [json.loads(line) for line in lines if line.strip()]
@@ -59,8 +63,8 @@ def main():
     correct = dict.fromkeys(labels, 0)
     for example in examples:
         prompt = f"{instructions}\n\nTicket: {example['input']}\nLabel:"
-        answer = ask(argv, prompt).strip().strip(".`'\"*").lower()
-        if answer == example["label"]:
+        answer = clean_label(ask(argv, prompt))
+        if answer == clean_label(example["label"]):
             correct[example["label"]] += 1
 
     # Only aggregates are printed, so individual held-out answers don't leak
