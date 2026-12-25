@@ -1,0 +1,2 @@
+Classify the support ticket as one of: account, billing, bug, feature_request.
+Reply with the label only.

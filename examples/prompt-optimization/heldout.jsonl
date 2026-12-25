@@ -1,0 +1,20 @@
+{"input": "I was charged twice for my subscription this month.", "label": "billing"}
+{"input": "The export button does nothing when I click it.", "label": "bug"}
+{"input": "It would be great if the dashboard had a dark theme.", "label": "feature_request"}
+{"input": "I never receive the password reset email.", "label": "account"}
+{"input": "Can I get an invoice with our company tax number on it?", "label": "billing"}
+{"input": "The app crashes as soon as I upload a photo.", "label": "bug"}
+{"input": "Please let us schedule reports to send every Monday.", "label": "feature_request"}
+{"input": "How do I change the email address I sign in with?", "label": "account"}
+{"input": "I cancelled last week but the payment still went through.", "label": "billing"}
+{"input": "Totals on the summary page don't match the rows below them.", "label": "bug"}
+{"input": "Is there any chance of a calendar integration in the future?", "label": "feature_request"}
+{"input": "My coworker left and I need to take over ownership of our workspace.", "label": "account"}
+{"input": "The discount code was accepted but I paid full price.", "label": "billing"}
+{"input": "Since yesterday the login page just spins forever for our whole team.", "label": "bug"}
+{"input": "I wish I could sign in with a hardware security key, which you don't offer yet.", "label": "feature_request"}
+{"input": "Please delete my profile and all of my personal data.", "label": "account"}
+{"input": "We want to move from monthly to annual payments.", "label": "billing"}
+{"input": "Notifications arrive three times for every single comment.", "label": "bug"}
+{"input": "Bulk editing tags would save us hours.", "label": "feature_request"}
+{"input": "My two-factor codes stopped working after I got a new phone.", "label": "account"}

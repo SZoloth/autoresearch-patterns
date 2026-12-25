@@ -332,6 +332,23 @@ autoresearch examples
 | `prompt-engineering` | eval_score | higher | Optimize LLM prompts against an eval |
 | `agent-organization` | solve_rate | higher | Compare peer and coordinator-led agent teams |
 | `composite` | composite_score | higher | Balance multiple competing metrics (e.g. speed + size) |
+| `prompt-optimization` | accuracy | higher | Tune instructions and swap models against a held-out set |
+
+### Prompt optimization lab
+
+A DSPy-style loop without the DSPy dependency: the agent edits `prompt.txt` (instructions) or `model.txt` (model swap), and `evaluate.py` scores each variant on the fixed examples in `heldout.jsonl`. The sample task classifies support tickets; replace the examples and prompt with your own before starting.
+
+In an empty directory of a git repo:
+
+```bash
+autoresearch examples copy prompt-optimization
+export MODEL_CMD='claude -p --model {model}'   # any CLI that reads a prompt on stdin
+git add . && git commit -m "add prompt lab"
+autoresearch init
+autoresearch test
+```
+
+Every run makes one model call per held-out example. Model output varies between runs, so the lab uses `rigor: strict`. Because the agent optimizes against the held-out score and can read the file, check the winning prompt on fresh examples before relying on it.
 
 ## CLI reference
 
